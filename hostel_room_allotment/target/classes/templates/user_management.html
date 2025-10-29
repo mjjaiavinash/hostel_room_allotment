@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Management</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<header>
+    <h1>👥 User Management Control</h1>
+    <nav>
+        <a th:href="@{/admin_dashboard}">Dashboard</a>
+        <a th:href="@{/logout}">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>All System Users</h2>
+
+    <div class="card-panel">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email (Username)</th>
+                <th>Role</th>
+                <th>Room Assigned</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="user : ${users}">
+                <td th:text="${user.id}">1</td>
+                <td th:text="${user.name}">John Smith</td>
+                <td th:text="${user.email}">john@hostel.com</td>
+                <td th:text="${user.role}">STUDENT</td>
+
+                <td th:text="${user.assignedRoom != null ? user.assignedRoom.roomNumber : 'Unassigned'}">Unassigned</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<footer>© 2025 Hostel Management | User Management</footer>
+</body>
+</html>

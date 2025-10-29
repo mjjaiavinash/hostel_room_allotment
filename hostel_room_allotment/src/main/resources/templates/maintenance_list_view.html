@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>All Maintenance Requests</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <style>
+        .report-section { background: white; margin-bottom: 30px; }
+        .data-table .status-actions a { margin-right: 5px; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>🛠 Full Maintenance Log</h1>
+    <nav>
+        <a th:href="@{/admin_dashboard}">Dashboard</a>
+        <a th:href="@{/logout}">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>All Submitted Requests</h2>
+
+    <div class="card-panel report-section">
+        <p th:if="${allRequests.isEmpty()}" style="padding: 15px; background: #f0f3ff; border-radius: 8px;">
+            No maintenance requests have been logged yet.
+        </p>
+
+        <table th:unless="${allRequests.isEmpty()}" class="data-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Room</th>
+                <th>Description</th>
+                <th>Reported By</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="request : ${allRequests}">
+                <td th:text="${request.id}">1</td>
+                <td th:text="${request.roomNumber}">A-101</td>
+                <td th:text="${request.issueDescription}">Leaking pipe.</td>
+                <td th:text="${request.student != null ? request.student.name : 'System'}">Student A</td>
+                <td th:text="${#temporals.format(request.createdDate, 'MMM d, yyyy')}">Oct 29, 2025</td>
+                <td>
+                        <span th:text="${request.status}"
+                              th:classappend="'status-' + ${request.status}"
+                              class="status-badge">PENDING</span>
+                </td>
+                <td class="status-actions">
+                    <a th:if="${request.status == 'PENDING'}"
+                       th:href="@{/maintenance/update/{id}(id=${request.id}, status='IN_PROGRESS')}"
+                       class="btn action-button" style="background:#f0ad4e;">Start</a>
+
+                    <a th:if="${request.status == 'IN_PROGRESS'}"
+                       th:href="@{/maintenance/update/{id}(id=${request.id}, status='RESOLVED')}"
+                       class="btn action-button" style="background:#5cb85c;">Resolve</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<footer>
+    <p>© 2025 Hostel Management | Maintenance Log</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <style>
+        .info-detail strong { display: block; color: #333; font-weight: 600; }
+        .request-item { background: #ffffff; border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; }
+        .maintenance-list-container h3 { color: #d9534f; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>🎓 Student Dashboard</h1>
+    <nav>
+        <a href="/student_dashboard">Home</a>
+        <a href="/maintenance_request">Submit Request</a>
+        <a href="/report">My Reports</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<div class="container dashboard-grid">
+    <div class="card-panel">
+        <h2 th:text="'Welcome, ' + ${student.getName()}">Welcome, Student!</h2>
+
+        <h3>Room Details</h3>
+        <div class="info-detail">
+            <strong>Assigned Room:</strong>
+            <span th:text="${currentRoom}">A-101 (Placeholder)</span>
+        </div>
+
+        <h3>Profile</h3>
+        <div class="info-detail">
+            <strong>Email:</strong>
+            <span th:text="${student.getEmail()}">student@hostel.com</span>
+        </div>
+
+        <a href="/maintenance_request" class="btn" style="width: 100%; margin-top: 20px;">+ Submit New Request</a>
+    </div>
+
+    <div class="maintenance-list-container card-panel">
+        <h3>🛠 My Maintenance Requests Status</h3>
+
+        <div th:if="${myRequests.isEmpty()}" style="padding: 15px; background: #f0f3ff; border-radius: 8px;">
+            <p>You have no current requests.</p>
+        </div>
+
+        <div th:unless="${myRequests.isEmpty()}">
+            <div th:each="request : ${myRequests}" class="request-item">
+                <div class="request-description">
+                    <p><strong>Room:</strong> <span th:text="${request.roomNumber}"></span></p>
+                    <p><strong>Issue:</strong> <span th:text="${request.issueDescription}"></span></p>
+                    <small th:text="'Submitted on: ' + ${#temporals.format(request.createdDate, 'MMM d, yyyy')}"></small>
+                </div>
+                <div class="request-status">
+                    <span
+                            class="status-badge"
+                            th:text="${request.status}"
+                            th:classappend="'status-' + ${request.status}">
+                        PENDING
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer><p>© 2025 Hostel Management</p></footer>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Warden Dashboard</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <style>
+        /* Specific styles for Warden Dashboard */
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            padding: 20px 0;
+        }
+        .metric-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .metric-item h4 { color: #4e54c8; margin: 0 0 5px 0; font-size: 1.1em; }
+        .metric-item p { font-size: 1.6em; font-weight: bold; margin: 0; }
+        .main-content h3 { color: #d9534f; }
+        .action-button {
+            background: #f0ad4e;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.9em;
+        }
+        .card-panel {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>🧰 Warden Dashboard</h1>
+    <nav>
+        <a th:href="@{/rooms}">Room Allotment</a>
+        <a th:href="@{/report}">Reports</a>
+        <a th:href="@{/logout}">Logout</a>
+    </nav>
+</header>
+
+<div class="container dashboard-layout">
+    <div class="card-panel">
+        <h2>Welcome, Warden!</h2>
+        <h3>Hostel Overview</h3>
+
+        <div class="metric-item">
+            <h4>Rooms Occupied</h4>
+            <p th:text="${occupiedRooms} + ' / ' + ${totalRooms}">350 / 400</p>
+        </div>
+        <div class="metric-item">
+            <h4>Vacant Rooms</h4>
+            <p th:text="${vacantRooms}">50</p>
+        </div>
+        <div class="metric-item">
+            <h4>Total Students</h4>
+            <p th:text="${totalStudents}">700</p>
+        </div>
+
+        <h3 style="margin-top: 30px;">Quick Links</h3>
+        <p>
+            <a th:href="@{/rooms}" style="color:#4e54c8; font-weight:600;">Manage Rooms &rarr;</a>
+        </p>
+        <p>
+            <a th:href="@{/maintenance/api/all}" style="color:#4e54c8; font-weight:600;">View All Maintenance (API) &rarr;</a>
+        </p>
+    </div>
+
+    <div class="main-content card-panel">
+        <h3>🚨 Pending & In-Progress Requests</h3>
+
+        <p th:if="${requests.isEmpty()}" style="padding: 15px; background: #e9ffea; border: 1px solid #5cb85c; border-radius: 4px;">🎉 No urgent maintenance issues! All clear.</p>
+
+        <table th:unless="${requests.isEmpty()}" class="data-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Room</th>
+                <th>Issue Description</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="request : ${requests}">
+                <td th:text="${request.id}">1</td>
+                <td th:text="${request.roomNumber}">B-120</td>
+                <td th:text="${request.issueDescription}">Electricity issue</td>
+                <td>
+                        <span
+                                th:text="${request.status}"
+                                th:classappend="'status-' + ${request.status}"
+                                class="status-badge">PENDING</span>
+                </td>
+                <td>
+                    <a th:if="${request.status == 'PENDING'}"
+                       th:href="@{/maintenance/update/{id}(id=${request.id}, status='IN_PROGRESS')}"
+                       class="action-button">
+                        Start Work
+                    </a>
+                    <a th:if="${request.status == 'IN_PROGRESS'}"
+                       th:href="@{/maintenance/update/{id}(id=${request.id}, status='RESOLVED')}"
+                       class="action-button" style="background:#5cb85c;">
+                        Mark Resolved
+                    </a>
+                    <span th:if="${request.status == 'RESOLVED'}">Completed</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<footer>© 2025 Hostel Management | Warden Panel</footer>
+</body>
+</html>

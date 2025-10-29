@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Room Management</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <style>
+        /* Keeping styles clean for pure viewing */
+        .success-msg, .error-msg {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            display: block;
+        }
+        .success-msg {
+            background-color: #dff0d8;
+            color: #3c763d;
+        }
+        .error-msg {
+            background-color: #f2dede;
+            color: #a94442;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>🏠 Room Allotment Control</h1>
+    <nav>
+        <a th:href="@{/admin_dashboard}">Dashboard</a>
+        <a th:href="@{/logout}">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>Room Inventory</h2>
+
+    <p th:if="${successMessage}" class="success-msg" th:text="${successMessage}"></p>
+    <p th:if="${errorMessage}" class="error-msg" th:text="${errorMessage}"></p>
+
+    <div class="card-panel">
+        <h3>Room List</h3>
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Room Number</th>
+                <th>Type</th>
+                <th>Capacity</th>
+                <th>Occupancy</th>
+                <th>Available</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="room : ${rooms}">
+                <td th:text="${room.roomNumber}">A-101</td>
+                <td th:text="${room.type}">Single</td>
+                <td th:text="${room.capacity}">1</td>
+                <td th:text="${room.currentOccupancy}">0</td>
+                <td>
+                        <span th:text="${room.available ? 'YES' : 'NO'}"
+                              th:style="${room.available ? 'color:green;font-weight:bold;' : 'color:red;'}">YES</span>
+                </td>
+
+                <td>
+                    -
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<footer>© 2025 Hostel Management | Room Management</footer>
+</body>
+</html>

@@ -1,0 +1,189 @@
+/* General page design */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: #f6f9fc; /* Light, clean background */
+  color: #333;
+}
+
+header {
+  background: linear-gradient(90deg, #4e54c8, #8f94fb);
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+header h1 {
+  font-size: 22px;
+  margin: 0;
+}
+
+nav a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #ffea00;
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  background: white;
+  border-radius: 12px;
+  margin: 30px auto;
+  width: 80%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.hero h2 {
+  font-size: 28px;
+  color: #333;
+}
+
+.btn {
+  background: #4e54c8;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.btn:hover {
+  background: #373dc5;
+}
+
+/* --- Common Dashboard and List Styles --- */
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+}
+
+.card-panel {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.card-panel h3 {
+    color: #4e54c8;
+    border-bottom: 2px solid #e0e5ff;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+/* Data Tables */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+}
+.data-table th, .data-table td {
+    border: 1px solid #eee;
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 0.95em;
+}
+.data-table th {
+    background-color: #4e54c8;
+    color: white;
+    font-weight: 600;
+}
+.data-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+.data-table a {
+    color: #4e54c8;
+    text-decoration: none;
+}
+.data-table a:hover {
+    text-decoration: underline;
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+.status-PENDING { background-color: #fcf8e3; color: #8a6d3b; }
+.status-IN_PROGRESS { background-color: #d9edf7; color: #31708f; }
+.status-RESOLVED { background-color: #dff0d8; color: #3c763d; }
+
+
+/* Login Page */
+.login-container {
+  max-width: 400px;
+  background: white;
+  margin: 100px auto;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.login-container h2 {
+  margin-bottom: 20px;
+  color: #4e54c8;
+}
+
+.login-container input {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.login-container button {
+  width: 95%;
+  background: #4e54c8;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.login-container button:hover {
+  background: #373dc5;
+}
+
+.error-msg {
+  color: red;
+}
+
+.success-msg {
+  color: green;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #4e54c8;
+  color: white;
+  margin-top: 30px;
+  font-size: 14px;
+}

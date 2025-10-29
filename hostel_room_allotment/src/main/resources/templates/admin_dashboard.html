@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <style>
+        /* Styles updated for the simplified 2-column room metrics */
+        .admin-metrics-rooms {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Two columns for Total & Rate */
+            gap: 20px;
+            margin: 30px 0 20px 0;
+        }
+        .admin-metrics-maintenance {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* 2 columns for maintenance/users */
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .metric-card {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .metric-card h4 { color: #4e54c8; margin: 0 0 5px 0; font-size: 1.1em; }
+        .metric-card p { font-size: 2em; font-weight: bold; margin: 0; }
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            padding: 20px 0;
+        }
+        .action-card {
+            background: #f0f3ff;
+            padding: 25px;
+            border-radius: 8px;
+            transition: transform 0.2s;
+            border-left: 5px solid #8f94fb;
+        }
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>🧾 Admin Dashboard</h1>
+    <nav>
+        <a href="/report">Reports</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>Welcome, Admin! 👋</h2>
+    <p>System overview and quick links for management tasks.</p>
+
+    <div class="admin-metrics-rooms" th:object="${occupancySummary}">
+
+        <div class="metric-card">
+            <h4>Total Rooms</h4>
+            <p th:text="*{totalRooms}">400</p>
+        </div>
+
+        <div class="metric-card" style="border: 1px solid #4e54c8;">
+            <h4>Occupancy Rate</h4>
+            <p th:text="*{occupancyRate}" style="color: #4e54c8;">87.50%</p>
+        </div>
+    </div>
+
+    <div class="admin-metrics-maintenance">
+
+        <div class="metric-card">
+            <h4>Pending Maintenance</h4>
+            <p th:text="${pendingRequests}" style="color: #d9534f;">1</p>
+        </div>
+        <div class="metric-card" th:object="${maintenanceSummary}">
+            <h4>Total Users</h4>
+            <p th:text="*{Total}">3</p>
+        </div>
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid #ccc; margin: 40px 0;">
+
+    <h3>Management Actions</h3>
+    <div class="action-grid">
+        <a th:href="@{/rooms}" class="action-card">
+            <h4>Room Allotment &rarr;</h4>
+            <p style="color:#666; font-size:0.9em;">View, add, and allot rooms to students.</p>
+        </a>
+        <a th:href="@{/maintenance}" class="action-card">
+            <h4>Maintenance View &rarr;</h4>
+            <p style="color:#666; font-size:0.9em;">Monitor and update all maintenance requests.</p>
+        </a>
+        <a th:href="@{/users}" class="action-card">
+            <h4>User Management &rarr;</h4>
+            <p style="color:#666; font-size:0.9em;">List and manage all student, warden, and admin accounts.</p>
+        </a>
+        <a th:href="@{/report}" class="action-card">
+            <h4>Generate Reports &rarr;</h4>
+            <p style="color:#666; font-size:0.9em;">Access detailed system reports.</p>
+        </a>
+    </div>
+</div>
+
+<footer>© 2025 Hostel Management | Admin Panel</footer>
+</body>
+</html>

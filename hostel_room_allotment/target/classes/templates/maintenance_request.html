@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Maintenance Request</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<header>
+    <h1>🛠 Maintenance Request</h1>
+    <nav>
+        <a href="/student_dashboard">Back</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<div class="container" style="max-width: 500px;">
+    <h2>Submit a Maintenance Request</h2>
+
+    <form action="/maintenance_request" method="post" class="login-container">
+        <input type="text" placeholder="Room Number (e.g., A-101)" name="roomNumber" required><br>
+
+        <textarea placeholder="Describe the issue (e.g., Leaking faucet, broken light)" name="issueDescription" rows="4" required></textarea><br>
+
+        <button type="submit">Submit Request</button>
+    </form>
+</div>
+
+<footer>© 2025 Hostel Management | Maintenance Module</footer>
+</body>
+</html>

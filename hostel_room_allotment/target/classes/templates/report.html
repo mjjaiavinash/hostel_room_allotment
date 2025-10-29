@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>System Reports</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <style>
+        .report-section { background: white; margin-bottom: 30px; }
+        .report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px; }
+        .metric-card { background: #f0f3ff; padding: 20px; border-radius: 8px; text-align: center; }
+        .metric-card h4 { color: #4e54c8; margin: 0; }
+        .metric-card p { font-size: 2em; font-weight: bold; margin: 5px 0 0 0; }
+        .maintenance-table td:nth-child(2) { font-weight: bold; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>📄 System Reports</h1>
+    <nav>
+        <a th:href="@{/redirect}">Dashboard</a>
+        <a th:href="@{/logout}">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>Generated Reports Summary</h2>
+
+    <section class="report-section card-panel">
+        <h3>🏠 Hostel Occupancy Summary</h3>
+        <div class="report-grid" th:object="${occupancySummary}">
+
+            <div class="metric-card">
+                <h4>Total Rooms</h4>
+                <p th:text="*{totalRooms}">150</p>
+            </div>
+
+            <div class="metric-card" style="background: #e6ffe6;">
+                <h4>Available Rooms</h4>
+                <p th:text="*{availableCount}" style="color: #3c763d;">25</p>
+            </div>
+
+            <div class="metric-card" style="background: #ffe6e6;">
+                <h4>Occupied Rooms</h4>
+                <p th:text="*{occupiedCount}" style="color: #d9534f;">125</p>
+            </div>
+
+            <div class="metric-card" style="border: 2px solid #4e54c8;">
+                <h4>Occupancy Rate</h4>
+                <p th:text="*{occupancyRate}" style="color: #4e54c8;">83.33%</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="report-section card-panel">
+        <h3>🛠 Maintenance Activity Report</h3>
+
+        <table class="data-table maintenance-table" th:object="${maintenanceSummary}">
+            <thead>
+            <tr>
+                <th>Metric</th>
+                <th>Count</th>
+                <th>Action Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>Total Requests Logged</td>
+                <td th:text="*{Total}">50</td>
+                <td>—</td>
+            </tr>
+            <tr>
+                <td>**Pending Requests**</td>
+                <td th:text="*{Pending}" style="color: #d9534f;">10</td>
+                <td>Requires immediate Warden action.</td>
+            </tr>
+            <tr>
+                <td>**In Progress**</td>
+                <td th:text="*{In_Progress}" style="color: #f0ad4e;">5</td>
+                <td>Being actively addressed.</td>
+            </tr>
+            <tr>
+                <td>**Resolved Requests**</td>
+                <td th:text="*{Resolved}" style="color: #3c763d;">35</td>
+                <td>Completed and closed.</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</div>
+
+<footer>
+    <p>© 2025 Hostel Management | Reports Generated</p>
+</footer>
+</body>
+</html>
